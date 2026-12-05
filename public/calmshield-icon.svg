@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="CalmShield Icon">
+  <rect width="64" height="64" rx="16" fill="#0F172A"/>
+  <path d="M32 11L15 18.2V31.4C15 42.3 22.25 51.65 32 54.5C41.75 51.65 49 42.3 49 31.4V18.2L32 11Z" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.5"/>
+  <path d="M32 14.5L18.5 20.25V31.2C18.5 40.15 24.35 47.85 32 50.35C39.65 47.85 45.5 40.15 45.5 31.2V20.25L32 14.5Z" fill="#0F766E" fill-opacity="0.24"/>
+  <path d="M23.5 32.5L29.2 38.2L41 26.2" stroke="#34D399" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

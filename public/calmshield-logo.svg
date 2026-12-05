@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 44" width="216" height="44" fill="none" role="img" aria-label="CalmShield">
+  <rect x="0" y="2" width="40" height="40" rx="11" fill="#0F172A"/>
+  <path d="M20 8.5L9.5 13V21.2C9.5 28.05 14 33.9 20 35.7C26 33.9 30.5 28.05 30.5 21.2V13L20 8.5Z" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.1"/>
+  <path d="M20 10.8L11.8 14.3V21C11.8 26.55 15.4 31.3 20 32.9C24.6 31.3 28.2 26.55 28.2 21V14.3L20 10.8Z" fill="#0F766E" fill-opacity="0.28"/>
+  <path d="M14.8 22.1L18.3 25.6L25.6 18.2" stroke="#34D399" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="51" y="29.5" fill="#0F172A" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="800" letter-spacing="-0.03em">Calm<tspan fill="#0F766E">Shield</tspan></text>
+</svg>

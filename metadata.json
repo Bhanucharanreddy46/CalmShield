@@ -1,0 +1,6 @@
+{
+  "name": "CalmShield — Digital Arrest & Panic-Call Shield",
+  "description": "Pause. Breathe. Check suspicious calls, messages, or screenshots before you pay or share anything. Built to stop Digital Arrest and panic-driven scams at the hook.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
