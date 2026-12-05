@@ -351,15 +351,15 @@ export function FirstHourRecoveryView({
       {/* Header Banner & Accessibility Action Bar */}
       <section
         aria-label="First-Hour Recovery Header"
-        className="bg-white border border-amber-300 rounded-2xl overflow-hidden"
+        className="bg-white border border-amber-300/90 rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.04),0_14px_34px_-14px_rgba(15,23,42,0.09)]"
       >
-        <div className="bg-amber-50 border-b border-amber-200 px-5 py-5 sm:px-7 sm:py-6 space-y-2">
+        <div className="bg-amber-50/90 border-b border-amber-200 px-5 py-5 sm:px-7 sm:py-6 space-y-4">
           <div className="flex items-start gap-3">
             <ShieldAlert
               className="w-7 h-7 sm:w-8 sm:h-8 text-amber-800 shrink-0 mt-0.5"
               aria-hidden="true"
             />
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 flex-1 min-w-0">
               <p className="text-sm font-semibold text-amber-900">
                 First-Hour Recovery Checklist · Saved automatically on this device
               </p>
@@ -372,17 +372,46 @@ export function FirstHourRecoveryView({
               </p>
             </div>
           </div>
+
+          {/* Recovery Progress Bar */}
+          <div className="pt-1 space-y-1.5">
+            <div className="flex items-center justify-between gap-3 text-sm font-semibold">
+              <span className="text-amber-950">
+                {completedCount === STEP_IDS.length
+                  ? "All 5 critical recovery steps completed"
+                  : `Recovery progress: ${completedCount} of ${STEP_IDS.length} steps completed`}
+              </span>
+              <span className="font-mono tabular-nums text-amber-900">
+                {Math.round((completedCount / STEP_IDS.length) * 100)}%
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="First-hour recovery checklist progress"
+              aria-valuenow={completedCount}
+              aria-valuemin={0}
+              aria-valuemax={STEP_IDS.length}
+              className="h-2 w-full rounded-full bg-amber-200/80 overflow-hidden"
+            >
+              <div
+                className="h-full w-full origin-left bg-emerald-600 transition-transform duration-300 ease-out"
+                style={{
+                  transform: `scaleX(${completedCount / STEP_IDS.length})`,
+                }}
+              />
+            </div>
+          </div>
         </div>
 
         {/* Accessibility Action Bar + Status Toggle */}
         <div className="p-5 sm:px-7 sm:py-5 flex flex-col gap-4">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
             {canSpeak && (
               <button
                 type="button"
                 onClick={handleSpeakSteps}
                 aria-pressed={isSpeaking}
-                className={`inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl text-base font-bold transition-colors whitespace-nowrap ${
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl text-base font-bold transition-all active:scale-[0.99] whitespace-nowrap ${
                   isSpeaking
                     ? "bg-red-700 hover:bg-red-800 text-white"
                     : "bg-slate-900 hover:bg-slate-800 text-white"
@@ -405,7 +434,7 @@ export function FirstHourRecoveryView({
             {trustedContact && trustedTel ? (
               <a
                 href={`tel:${trustedTel}`}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] max-w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold transition-colors sm:whitespace-nowrap break-words"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] max-w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-base font-bold transition-all active:scale-[0.99] sm:whitespace-nowrap break-words"
               >
                 <PhoneCall className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Call {trustedContact.name}</span>
@@ -415,7 +444,7 @@ export function FirstHourRecoveryView({
                 type="button"
                 onClick={() => setShowContactForm((prev) => !prev)}
                 aria-expanded={showContactForm}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-base font-semibold transition-colors whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-base font-semibold transition-all active:scale-[0.99] whitespace-nowrap"
               >
                 <UserCheck className="w-5 h-5 shrink-0 text-slate-700" aria-hidden="true" />
                 Call Trusted Contact
@@ -425,7 +454,7 @@ export function FirstHourRecoveryView({
             <button
               type="button"
               onClick={() => handleCopySummary("notes")}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-base font-semibold transition-colors whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-900 text-base font-semibold transition-all active:scale-[0.99] whitespace-nowrap"
             >
               {copiedKey === "notes" ? (
                 <>

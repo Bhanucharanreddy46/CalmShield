@@ -78,8 +78,9 @@ export function VoiceCloneSafeWordCard({
 
   return (
     <section
+      id="voice-safeword"
       aria-label="Verify a Relative's Voice"
-      className="bg-white border border-slate-200 rounded-2xl overflow-hidden"
+      className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] scroll-mt-24"
     >
       <button
         type="button"

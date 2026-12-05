@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { PhoneIncoming, ShieldCheck } from "lucide-react";
 import { HeaderBar } from "./components/HeaderBar";
-import { BreathingCue } from "./components/BreathingCue";
+import { BreathingCueBanner, BreathingCueButton } from "./components/BreathingCue";
 import {
   PanicInputPanel,
   type InputTab,
@@ -18,6 +18,8 @@ export default function App() {
   const [image, setImage] = useState<UploadedImageState | null>(null);
   const [activeTab, setActiveTab] = useState<InputTab>("text");
   const [safeExcuseOpen, setSafeExcuseOpen] = useState(false);
+  const [breathingOpen, setBreathingOpen] = useState(false);
+  const [safeWordOpenSignal, setSafeWordOpenSignal] = useState(0);
   const [familySafeWord, setFamilySafeWord] = useState("");
   const [activeView, setActiveView] = useState<"home" | "recovery">("home");
   const [footerLogoFailed, setFooterLogoFailed] = useState(false);
@@ -50,6 +52,15 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const handleJumpToSafeWord = () => {
+    setActiveView("home");
+    setSafeWordOpenSignal((prev) => prev + 1);
+    window.setTimeout(() => {
+      const target = document.getElementById("voice-safeword");
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
+  };
+
   const handleAnalyze = () => {
     analyze(
       {
@@ -74,10 +85,15 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <HeaderBar onHomeClick={exitRecoveryMode} />
+    <div id="top" className="min-h-screen flex flex-col text-slate-900">
+      <HeaderBar
+        activeView={activeView}
+        onSelectHome={exitRecoveryMode}
+        onSelectRecovery={openRecoveryMode}
+        onJumpToSafeWord={handleJumpToSafeWord}
+      />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-5">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 flex flex-col gap-6">
         {activeView === "recovery" ? (
           <FirstHourRecoveryView
             analysis={analysis}
@@ -87,15 +103,18 @@ export default function App() {
           />
         ) : (
           <>
-            {/* Calm Reassuring Hero Strip */}
-            <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
-              <div className="space-y-1 max-w-2xl">
-                <h1 className="font-display text-2xl sm:text-[32px] font-extrabold tracking-tight text-slate-900 leading-tight">
+            {/* Calm Authoritative Hero Strip */}
+            <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-sm font-semibold text-teal-800">
+                  Free Public Protection · Real-Time Scam Check · Zero Sign-In
+                </p>
+                <h1 className="font-display text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-slate-950 leading-[1.12]">
                   Pause. Breathe. Check before you pay or share anything.
                 </h1>
-                <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
                   Scammers rush you so you cannot think. Share the call,
-                  message, or screenshot below for a calm, real-time safety
+                  message, or screenshot below for a calm, plain-English safety
                   check.
                 </p>
               </div>
@@ -103,7 +122,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setSafeExcuseOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-base font-semibold transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[46px] rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 text-base font-semibold transition-all active:scale-[0.98] whitespace-nowrap shrink-0 shadow-[0_1px_2px_rgba(180,83,9,0.08)]"
                 >
                   <PhoneIncoming
                     className="w-4 h-4 text-amber-800 shrink-0"
@@ -111,12 +130,21 @@ export default function App() {
                   />
                   Need an Excuse to Hang Up?
                 </button>
-                <BreathingCue />
+                <BreathingCueButton
+                  isOpen={breathingOpen}
+                  onToggle={() => setBreathingOpen((prev) => !prev)}
+                />
               </div>
             </section>
 
+            {/* Anchored 4-2-4 Calm Breathing Pacer (does not shift hero buttons) */}
+            <BreathingCueBanner
+              isOpen={breathingOpen}
+              onClose={() => setBreathingOpen(false)}
+            />
+
             {/* Single-Screen Two-Column Workspace */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
               <div className="lg:col-span-6 flex flex-col gap-5">
                 <PanicInputPanel
                   text={text}
@@ -136,6 +164,7 @@ export default function App() {
                 <VoiceCloneSafeWordCard
                   verificationQuestions={analysis?.verificationQuestions}
                   onSafeWordChange={setFamilySafeWord}
+                  openSignal={safeWordOpenSignal}
                 />
               </div>
 
@@ -160,7 +189,7 @@ export default function App() {
         onClose={() => setSafeExcuseOpen(false)}
       />
 
-      <footer className="border-t border-slate-200 bg-white mt-8">
+      <footer className="border-t border-slate-200/85 bg-white/90 mt-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-sm sm:text-base text-slate-600">
           <div className="flex flex-wrap items-center gap-3">
             {!footerLogoFailed ? (
@@ -188,7 +217,7 @@ export default function App() {
             National Cybercrime Helpline:{" "}
             <a
               href="tel:1930"
-              className="font-mono font-semibold text-slate-900 underline underline-offset-4"
+              className="font-mono font-bold text-slate-900 underline underline-offset-4"
             >
               1930
             </a>{" "}

@@ -485,43 +485,45 @@ export function AnalysisResultPanel({
       {/* Main De-escalation Body */}
       <div className="p-5 sm:p-7 flex flex-col gap-7">
         {/* Prominent Elderly-Friendly Audio & Safe-Exit Bar */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          {canSpeak && (
+        <div className="flex flex-col gap-2.5">
+          <div className={`grid grid-cols-1 gap-2.5 ${canSpeak ? "sm:grid-cols-2" : ""}`}>
+            {canSpeak && (
+              <button
+                type="button"
+                onClick={() => handleReadVerdictCalmly(analysis)}
+                aria-pressed={speakingMode === "verdict"}
+                className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[52px] rounded-xl text-base font-bold transition-all active:scale-[0.99] sm:whitespace-nowrap ${
+                  speakingMode === "verdict"
+                    ? "bg-red-700 hover:bg-red-800 text-white"
+                    : "bg-slate-900 hover:bg-slate-800 text-white shadow-[0_4px_12px_-4px_rgba(15,23,42,0.35)]"
+                }`}
+              >
+                {speakingMode === "verdict" ? (
+                  <>
+                    <VolumeX className="w-5 h-5 shrink-0" aria-hidden="true" />
+                    <span>Stop Reading</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-5 h-5 shrink-0 text-teal-300" aria-hidden="true" />
+                    <span>Read Aloud Calmly</span>
+                  </>
+                )}
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={() => handleReadVerdictCalmly(analysis)}
-              aria-pressed={speakingMode === "verdict"}
-              className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[52px] max-w-full rounded-xl text-base font-bold transition-all active:scale-[0.99] sm:whitespace-nowrap ${
-                speakingMode === "verdict"
-                  ? "bg-red-700 hover:bg-red-800 text-white"
-                  : "bg-slate-900 hover:bg-slate-800 text-white shadow-[0_4px_12px_-4px_rgba(15,23,42,0.35)]"
-              }`}
+              onClick={onOpenSafeExcuse}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[52px] rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-base font-bold transition-all active:scale-[0.99] sm:whitespace-nowrap"
             >
-              {speakingMode === "verdict" ? (
-                <>
-                  <VolumeX className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>Stop Reading</span>
-                </>
-              ) : (
-                <>
-                  <Volume2 className="w-5 h-5 shrink-0 text-teal-300" aria-hidden="true" />
-                  <span>Read Aloud Calmly</span>
-                </>
-              )}
+              <PhoneIncoming
+                className="w-5 h-5 shrink-0 text-amber-800"
+                aria-hidden="true"
+              />
+              <span>Need an Excuse to Hang Up?</span>
             </button>
-          )}
-
-          <button
-            type="button"
-            onClick={onOpenSafeExcuse}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[52px] max-w-full rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-base font-bold transition-all active:scale-[0.99] sm:whitespace-nowrap"
-          >
-            <PhoneIncoming
-              className="w-5 h-5 shrink-0 text-amber-800"
-              aria-hidden="true"
-            />
-            <span>Need an Excuse to Hang Up?</span>
-          </button>
+          </div>
 
           <button
             type="button"

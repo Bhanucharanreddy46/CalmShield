@@ -11,6 +11,21 @@
     font-family: var(--font-sans);
     font-size: 16px;
     scroll-behavior: smooth;
+    background-color: #f6f8fa;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f6f8fa;
+    background-image:
+      radial-gradient(
+        1100px 420px at 50% -110px,
+        rgba(15, 118, 110, 0.075),
+        rgba(15, 118, 110, 0) 70%
+      );
+    background-repeat: no-repeat;
   }
 
   h1, h2, h3, h4 {
@@ -18,10 +33,39 @@
     text-wrap: balance;
   }
 
+  button:not(:disabled),
+  a[href],
+  summary {
+    cursor: pointer;
+  }
+
   :focus-visible {
-    outline: 3px solid #1e3a5f;
+    outline: 3px solid #0f766e;
     outline-offset: 2px;
   }
+}
+
+@keyframes calmRingPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.calm-ring-pulse {
+  animation: calmRingPulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.calm-ring-pulse-delay {
+  animation: calmRingPulse 2s cubic-bezier(0.22, 1, 0.36, 1) 0.75s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
